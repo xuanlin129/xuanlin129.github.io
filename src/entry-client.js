@@ -10,8 +10,7 @@ import { setRouter } from './utils';
 
 function BrowserLanguage({ i18n }) {
   useEffect(() => {
-    const detector = new LanguageDetector();
-    detector.init({
+    const detector = new LanguageDetector(i18n.services, {
       order: ['localStorage'],
       caches: ['localStorage'],
     });
